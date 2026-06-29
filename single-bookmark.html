@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Vault - Bookmark Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Link Vault</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="bookmarks.html">Bookmarks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="notes.html">Notes</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span id="userEmail" class="text-light me-3">Loading...</span>
+                    <button id="logoutBtn" class="btn btn-outline-danger btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Bookmark Details</h2>
+            <a href="bookmarks.html" class="btn btn-secondary">&larr; Back to Bookmarks</a>
+        </div>
+
+        <div class="card shadow mb-4 border-primary">
+            <div class="card-body">
+                <h4 id="bmTitle" class="card-title text-primary">Loading Title...</h4>
+                <p class="mb-2 fs-5"><strong>URL:</strong> <a id="bmUrl" href="#" target="_blank">Loading URL...</a></p>
+                <p class="mb-2"><strong>Category:</strong> <span id="bmCategory" class="badge bg-secondary">...</span></p>
+                <p class="mb-0"><strong>Status:</strong> 
+                    <span id="bmFav" class="badge bg-light text-muted border">★ Not Favorite</span>
+                    <span id="bmArch" class="badge bg-light text-muted border">📦 Not Archived</span>
+                </p>
+            </div>
+        </div>
+
+        <h4 class="mb-3">Notes for this Bookmark</h4>
+        
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <form id="addNoteForm" class="mb-4">
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <input type="text" id="noteTitle" class="form-control" placeholder="Note Title..." required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" id="noteContent" class="form-control" placeholder="Write note details..." required>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary w-100">Add Note</button>
+                        </div>
+                    </div>
+                </form>
+
+                <ul id="notesList" class="list-group">
+                </ul>
+                
+                <div id="emptyNotes" class="text-center text-muted d-none py-3">
+                    No notes yet for this bookmark. Add one above!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="ui-tools.js"></script>
+    <script src="single-bookmark.js"></script>
+</body>
+</html>
